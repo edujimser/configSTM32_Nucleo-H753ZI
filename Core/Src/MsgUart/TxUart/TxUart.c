@@ -65,7 +65,7 @@ void MSG_Enviar(E_TYPE_MSG_UART typeMSG, const char *texto, I_TestUart TestUart)
     snprintf(textBuf,sizeof(textBuf),"%s %s", prefijo,texto);
 
     if (MSG_Enviar_Longitud_LimitBuf(textBuf)) {
-    	MSG_Enviar(MSG_ERROR,"Se ha superado el limite maximo de caracteres \r\n");
+    	MSG_Enviar(MSG_ERROR,"Se ha superado el limite maximo de caracteres \r\n", Uart1);
 	   return;
    }
 
@@ -115,14 +115,12 @@ void MSG_Enviar_Test(const char *texto) {
     // 4. Validación de longitud máxima definida por el usuario.
     //    Evita mensajes demasiado grandes que saturen el heap o DMA.
     if (MSG_Enviar_Longitud_Limit(texto)) {
-        MSG_Enviar_Error("Se ha superado el limite maximo de caracteres \r\n");
         return;
     }
 
     // 5. Validación de caracteres permitidos.
     //    Evita caracteres de control no imprimibles (excepto \n y \r).
     if (MSG_Enviar_Caract_Valid(texto)) {
-        MSG_Enviar_Error("Se ha introducido un carcacter fuera de rango \r\n");
         return;
     }
 

@@ -111,7 +111,6 @@ extern osMessageQueueId_t Queue_Uart_Tx;
 void ThreadFunc_Uart_TX(void *argument);
 void MSG_Enviar(E_TYPE_MSG_UART typeMSG, const char *texto, I_TestUart TestUart);
 void MSG_Enviar_Test(const char *texto);
-void MSG_Enviar_Error(const char *texto);
 char MSG_Enviar_Longitud_Limit(const char *texto);
 char MSG_Enviar_Longitud_LimitBuf(const char *texto);
 char MSG_Enviar_Caract_Valid(const char *texto);
