@@ -38,6 +38,7 @@
 #include "SPI_Flash_Memory/SPI_Flash_Memory.h"
 #include "Network/network.h"
 #include "Network/PageWeb/modulo2_threads.h"
+#include "MsgUart/TxTeleGramUart/txTeleGramUart.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -95,12 +96,21 @@ const osThreadAttr_t ThreadAttr_Uart_Rx = {
   .priority   = (osPriority_t) osPriorityBelowNormal,
 };
 
+#define STACK_SIZE_TELEGRAM_UART 256 * 6
+static const osThreadAttr_t ThreadAttr_TelegramUart = {
+  .name       = "Task_TelegramUart",
+  .stack_size = STACK_SIZE_TELEGRAM_UART,
+  .priority   = (osPriority_t) osPriorityBelowNormal,
+};
+
 #define STACK_SIZE_NETWORK 2048 * 10
 static const osThreadAttr_t ThreadAttr_Network = {
   .name       = "Task_Network",
   .stack_size = STACK_SIZE_NETWORK,
   .priority   = (osPriority_t) osPriorityLow1,
 };
+
+
 
 
 /* ==============================================================================
@@ -111,6 +121,7 @@ osThreadId_t ThreadId_InitTask;
 osThreadId_t ThreadId_StatusSystem;
 osThreadId_t ThreadId_Uart_Tx;
 osThreadId_t ThreadId_Uart_Rx;
+osThreadId_t ThreadId_TelegramUart;
 osThreadId_t ThreadId_Network;
 
 
@@ -209,6 +220,7 @@ void MX_FREERTOS_Init(void) {
 	// 3. Tareas UART (Transmisión y Recepción)
 		ThreadId_Uart_Tx = osThreadNew(ThreadFunc_Uart_TX, NULL, &ThreadAttr_Uart_Tx);
 		ThreadId_Uart_Rx = osThreadNew(ThreadFunc_Uart_Rx, NULL, &ThreadAttr_Uart_Rx);
+    ThreadId_TelegramUart = osThreadNew(ThreadFunc_TelegramUart, NULL, &ThreadAttr_TelegramUart);
 
 	// 4. NetWork
 		//Archivo propio
@@ -247,7 +259,9 @@ void StartDefaultTask(void *argument)
  *        Una vez finaliza, se auto-destruye.
  */
 void ThreadFunc_InitTask(void *argument)
-{
+{ 
+   (void)argument;
+
   Uart1 = TestUart_Init(false);
   osDelay(100);
   Flash_Init(&spi_flash_memory_1, &hspi1, SPI1_CS_GPIO_Port, SPI1_CS_Pin, true);
@@ -257,7 +271,6 @@ void ThreadFunc_InitTask(void *argument)
   Flash_Monitor_Init(&spi_flash_memory_1);
   osDelay(300);
   ThreadId_Network = osThreadNew(ThreadFunc_Network, NULL, &ThreadAttr_Network);
-  osDelay(100);
 
   osThreadExit();
 }
