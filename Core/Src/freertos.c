@@ -58,7 +58,7 @@
 
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN Variables */
-#define QUEUE_UART_RX_SIZE 10U
+
 #define QUEUE_UART_TX_SIZE 15U
 
 I_TestUart Uart1;
@@ -82,13 +82,6 @@ const osThreadAttr_t ThreadAttr_StatusSystem = {
   .priority   = (osPriority_t) osPriorityLow,
 };
 
-
-#define STACK_SIZE_UART_RX 256 * 12
-const osThreadAttr_t ThreadAttr_Uart_Rx = {
-  .name       = "Task_UartRx",
-  .stack_size = STACK_SIZE_UART_RX,
-  .priority   = (osPriority_t) osPriorityBelowNormal,
-};
 
 #define STACK_SIZE_TELEGRAM_UART 256 * 6
 static const osThreadAttr_t ThreadAttr_TelegramUart = {

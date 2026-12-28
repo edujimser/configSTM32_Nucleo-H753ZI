@@ -10,8 +10,10 @@
 #include "MsgUart/TestUart/TestUart.h"
 
 #define LONG_TYPE_TEXT_RX 128
+#define STACK_SIZE_UART_RX 256 * 12
+#define QUEUE_UART_RX_SIZE 10U
 
-
+extern const osThreadAttr_t ThreadAttr_Uart_Rx;
 extern osMessageQueueId_t Queue_Uart_Rx;
 extern osThreadId_t UartRXTaskHandle;
 extern uint8_t rxDmaBuffer[LONG_TYPE_TEXT_RX];
@@ -22,7 +24,6 @@ typedef struct {
     char *Ptr;
     size_t len;
 }S_UartRXMsg;
-
 
 
 void ThreadFunc_Uart_Rx(void *argument);
