@@ -82,12 +82,6 @@ const osThreadAttr_t ThreadAttr_StatusSystem = {
   .priority   = (osPriority_t) osPriorityLow,
 };
 
-#define STACK_SIZE_UART_TX 256 * 8
-const osThreadAttr_t ThreadAttr_Uart_Tx = {
-  .name       = "Task_UartTx",
-  .stack_size = STACK_SIZE_UART_TX,
-  .priority   = (osPriority_t) osPriorityBelowNormal,
-};
 
 #define STACK_SIZE_UART_RX 256 * 12
 const osThreadAttr_t ThreadAttr_Uart_Rx = {
@@ -119,7 +113,6 @@ static const osThreadAttr_t ThreadAttr_Network = {
 
 osThreadId_t ThreadId_InitTask;
 osThreadId_t ThreadId_StatusSystem;
-osThreadId_t ThreadId_Uart_Tx;
 osThreadId_t ThreadId_Uart_Rx;
 osThreadId_t ThreadId_TelegramUart;
 osThreadId_t ThreadId_Network;

@@ -1239,7 +1239,7 @@ static const WebCmd_t web_cmds[] = {
  * =========================================================================== */
 void WebTerm_OnLine(const char *line) {
   /* Ejemplo: reenviar a tu UART (descomenta y adapta):
-   *    MSG_Enviar(line);          // o HAL_UART_Transmit(&huart3, (uint8_t*)line, strlen(line), 100);
+   *    MSG_Send(line);          // o HAL_UART_Transmit(&huart3, (uint8_t*)line, strlen(line), 100);
    */
   if (strcmp(line, "help") == 0) {
     WebTerm_Print("comandos: help, led, cont");

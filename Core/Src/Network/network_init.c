@@ -26,7 +26,7 @@ NetStatus_t Network_Init(void){
 char   buf_msg [250] = {0};
 NetConfig_t get_cfg_active = get_cfg;
 
-	MSG_Enviar(MSG_WEB,
+	MSG_Send(MSG_WEB,
 	   "\r\n==========================================================\r\n"
 	   " [Init] Inicializando servidor web\r\n"
 	   "==========================================================\r\n",
@@ -35,20 +35,20 @@ NetConfig_t get_cfg_active = get_cfg;
 	
 
 	if(Network_ValidateConfig(&get_cfg_active) != NET_OK){
-	  MSG_Enviar(MSG_ERROR,"[NET][ERROR]: configuracion no valida en cfg\r\n", Uart1);
+	  MSG_Send(MSG_ERROR,"[NET][ERROR]: configuracion no valida en cfg\r\n", Uart1);
 	  return NET_ERR_CONFIG;
 	}
 
 
     //CONFIG -->
 	if(Network_Action(&get_cfg_active) != NET_OK){
-		MSG_Enviar(MSG_WEB,"Configurando por defecto, configuracion type no activada\r\n", Uart1);
+		MSG_Send(MSG_WEB,"Configurando por defecto, configuracion type no activada\r\n", Uart1);
 		
 
 		get_cfg_active = get_cfg_callback;
 
 	  if(Network_ValidateConfig(&get_cfg_active) != NET_OK){
-		  MSG_Enviar(MSG_ERROR,"[NET][ERROR]: configuracion no valida en cfg default\r\n", Uart1);
+		  MSG_Send(MSG_ERROR,"[NET][ERROR]: configuracion no valida en cfg default\r\n", Uart1);
 		  
 		  return NET_ERR_CONFIG;
 		}
@@ -64,32 +64,32 @@ NetConfig_t get_cfg_active = get_cfg;
 	uint8_t *getway = (uint8_t *)&get_mif.gw;
 	uint8_t *mac    = (uint8_t *)get_mif.mac;
 
-	MSG_Enviar(MSG_WEB,"+-----------+-----------------------+\r\n", Uart1);
-	MSG_Enviar(MSG_WEB,"| Parametro | Valor                 |\r\n", Uart1);
-	MSG_Enviar(MSG_WEB,"+-----------+-----------------------+\r\n", Uart1);
+	MSG_Send(MSG_WEB,"+-----------+-----------------------+\r\n", Uart1);
+	MSG_Send(MSG_WEB,"| Parametro | Valor                 |\r\n", Uart1);
+	MSG_Send(MSG_WEB,"+-----------+-----------------------+\r\n", Uart1);
 	
 	snprintf(buf_msg, sizeof(buf_msg), "| %-9s | %-21s |\r\n", "Modo",
 		  (get_cfg_active.mode == NET_MODE_DHCP) ? "DHCP" : "IP fija");
-	MSG_Enviar(MSG_WEB,buf_msg, Uart1);
+	MSG_Send(MSG_WEB,buf_msg, Uart1);
 	snprintf(buf_msg, sizeof(buf_msg), "| %-9s | %3u.%u.%u.%-9u |\r\n", "IP",
 		  ip[0], ip[1], ip[2], ip[3]);
-	MSG_Enviar(MSG_WEB,buf_msg, Uart1);
+	MSG_Send(MSG_WEB,buf_msg, Uart1);
 	snprintf(buf_msg, sizeof(buf_msg), "| %-9s | %3u.%u.%u.%-9u |\r\n", "Mascara",
 		  mask[0], mask[1], mask[2], mask[3]);
-	MSG_Enviar(MSG_WEB,buf_msg, Uart1);
+	MSG_Send(MSG_WEB,buf_msg, Uart1);
 	
 	snprintf(buf_msg, sizeof(buf_msg), "| %-9s | %3u.%u.%u.%-9u |\r\n", "Gateway",
 		  getway[0], getway[1], getway[2], getway[3]);
-	MSG_Enviar(MSG_WEB,buf_msg, Uart1);
+	MSG_Send(MSG_WEB,buf_msg, Uart1);
 	snprintf(buf_msg, sizeof(buf_msg), "| %-9s | %02X:%02X:%02X:%02X:%02X:%02X     |\r\n", "MAC",
 		  mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
-	MSG_Enviar(MSG_WEB,buf_msg, Uart1);
+	MSG_Send(MSG_WEB,buf_msg, Uart1);
 	snprintf(buf_msg, sizeof(buf_msg), "| %-9s | %-21u |\r\n", "Puerto", get_cfg_active.http_port);
-	MSG_Enviar(MSG_WEB,buf_msg, Uart1);
-	MSG_Enviar(MSG_WEB,"+-----------+-----------------------+\r\n", Uart1);
+	MSG_Send(MSG_WEB,buf_msg, Uart1);
+	MSG_Send(MSG_WEB,"+-----------+-----------------------+\r\n", Uart1);
 	
 
-	MSG_Enviar(MSG_WEB,
+	MSG_Send(MSG_WEB,
 	   "\r\n==========================================================\r\n"
 	   " [NET][Init] Fin inicialización servidor web\r\n"
 	   "==========================================================\r\n",

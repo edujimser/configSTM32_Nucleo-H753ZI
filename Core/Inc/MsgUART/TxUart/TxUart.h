@@ -9,29 +9,18 @@
 #include <stdio.h>
 #include "main.h"
 #include "MsgUart/TestUart/TestUart.h"
+#include "MsgUart/TxUart/TxUart_Cfg.h"
 
 // ==========================================================================================
-// CONFIGURACION TYPE MSG
+// CONFIGURACION
 // ==========================================================================================
-typedef enum {
-    MSG_GENERAL,
-    MSG_FLASH_1,
-    MSG_WEB,
-    MSG_ERROR,
-    TYPE_MSG_UART_COUNT
-} E_TYPE_MSG_UART;
+typedef struct {
+    UART_HandleTypeDef *huart;
+} S_TxUartConfig;
 
-// ==========================================================================================
-// DEFINICIONES DE TRANSMISIÓN UART
-// ==========================================================================================
-#define LONG_MAX_UART_TX                250
-#define LONG_TYPE_COMAND                6
-#define LONG_TYPE_TEXT                  (LONG_MAX_UART_TX - LONG_TYPE_COMAND)
-#define UART_QUEUE_TIMEOUT_TICKS        80
-#define UART_STATE_LIST_HISTORY         30
-#define UART_TX_MARGEN_MS               50
-#define UART_STACK_SIZE_UART_TX         (256 * 8)
-#define UART_QUEUE_UART_TX_SIZE        15U
+extern const S_TxUartConfig TxUartCfg;
+extern const char MSG_TYPETEXT[TYPE_MSG_UART_COUNT][LONG_TYPE_COMAND];
+
 // ==========================================================================================
 // TRANSMISION UART
 // ===================================================================================
@@ -106,16 +95,14 @@ extern osMessageQueueId_t Queue_Uart_Tx;
 
 
 // ==========================================================================================
-// PROTOTIPOS DE FUNCIONES PÚBLICAS
+// PTR FUCTIONS
 // ==========================================================================================
 void ThreadFunc_Uart_TX(void *argument);
-void MSG_Enviar(E_TYPE_MSG_UART typeMSG, const char *texto, I_TestUart TestUart);
-void MSG_Enviar_Test(const char *texto);
-char MSG_Enviar_Longitud_Limit(const char *texto);
-char MSG_Enviar_Longitud_LimitBuf(const char *texto);
+void MSG_Send(E_TYPE_MSG_UART typeMSG, const char *texto, I_TestUart TestUart);
+void MSG_Send_Test(E_TYPE_MSG_UART typeMSG, const char *texto);
+void MSG_Enqueue(const char *texto, uint16_t len);
+char MSG_Send_Length_Limit(const char *texto);
+char MSG_Send_Length_LimitBuf(const char *texto);
 char MSG_Enviar_Caract_Valid(const char *texto);
-static void MSG_UpdateStatusStatic(void);
-static void MSG_UpdateStatusDinamic(void);
-static void MSG_UpdateStatusState(HAL_UART_StateTypeDef st);
 
 #endif /* TXUART_H */

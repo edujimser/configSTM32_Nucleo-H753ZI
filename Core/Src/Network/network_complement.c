@@ -15,7 +15,7 @@ extern I_TestUart Uart1;
 // =============================================================================================================================
 // MSG
 // =============================================================================================================================
-void net_print(const char *s) { MSG_Enviar(MSG_WEB,s, Uart1); }
+void net_print(const char *s) { MSG_Send(MSG_WEB,s, Uart1); }
 
 void mongoose_log_fn(char ch, void *param) {
   static char line[LOGNET_LINE_MAX];

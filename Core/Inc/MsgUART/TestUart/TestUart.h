@@ -10,38 +10,38 @@
 
 typedef enum {
 	FAIL_NULL = 0,
-    ESTADO_PARADA,
-    ESTADO_CORRIENDO,
+    STATUS_STOP,
+    STATUS_RUN,
 } E_Status_TestUart;
 
 // ==========================================================================================================================================
-// INSTANCIA
+// INSTANCE
 // ==========================================================================================================================================
 typedef struct TestUartInstance* I_TestUart;
-I_TestUart TestUart_Init(bool Activacion);
+I_TestUart TestUart_Init(bool Action);
 
 // ==========================================================================================================================================
-// FUNCIONES INSTANCIA
+// INSTANCE FUNCTIONS
 // ==========================================================================================================================================
 //GET -->
 E_Status_TestUart TestUart_GetStatus(I_TestUart TestUart);
 bool TestUart_GetActivacion(I_TestUart TestUart);
 //SET -->
 void TestUart_SetStatus(I_TestUart TestUart, E_Status_TestUart status);
-void TestUart_SetActivacion(I_TestUart TestUart, bool activacion);
+void TestUart_SetAction(I_TestUart TestUart, bool Action);
 
 
 
 
-void Prueba_TX(I_TestUart TestUart, bool Activacion);
-void Prueba_Longitud_Maxima(void);
-void Prueba_Mensajes_Vacios(void);
-void Prueba_Caracteres_Invalidos(void);
-void Prueba_Saturacion_Cola(void);
-void PruebaConcurrente_Tiempo(uint32_t tiempo_ms);
-void Prueba_Abortos_DMA_Repetidos(void);
-void Prueba_FIFO_Corrupta(void);
-void Prueba_Puntero_Reutilizado(void);
+void Test_TX(I_TestUart TestUart, bool Action);
+void Test_Length_Max(void);
+void Test_MSG_Empty(void);
+void Test_Invalid_Characters(void);
+void Test_Queue_Sature(void);
+void Test_Concurrent_Time(uint32_t time_ms);
+void Test_Repeated_DMA_Aborts(void);
+void Test_Corrupted_FIFO(void);
+void Test_Reused_Pointer(void);
 
 
 #endif /* TESTGUART_H */

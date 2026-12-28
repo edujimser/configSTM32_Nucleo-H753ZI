@@ -50,7 +50,7 @@ void ThreadFunc_Uart_Rx (void *argument)
 
 
         	if (strncmp((char *)processingBuffer, "TEST_TX", 7) == 0) {
-        	    Prueba_TX(Uart1, true);
+        		Test_TX(Uart1, true);
         	}
 
         	/* ==============================================================================
@@ -127,7 +127,7 @@ void ThreadFunc_Uart_Rx (void *argument)
 					}
         	    }
         	    else {
-        	        MSG_Enviar(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH DESCONOCIDO\r\n", Uart1);
+        	        MSG_Send(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH DESCONOCIDO\r\n", Uart1);
         	    }
 
         	}
@@ -158,12 +158,12 @@ void ThreadFunc_Uart_Rx (void *argument)
 							Flash_Erase_Partition(&spi_flash_memory_1, id_partition);
 
 							} else {
-								MSG_Enviar(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH ERASE PARTITION DESCONOCIDA\r\n", Uart1);
+								MSG_Send(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH ERASE PARTITION DESCONOCIDA\r\n", Uart1);
 							}
 					}
 					else
 					{
-						MSG_Enviar(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH ERASE DESCONOCIDO\r\n", Uart1);
+						MSG_Send(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH ERASE DESCONOCIDO\r\n", Uart1);
 					}
 				}
 				else if (strncmp(sub_cmd, "ONE_", 4) == 0)
@@ -179,7 +179,7 @@ void ThreadFunc_Uart_Rx (void *argument)
 						}
 				    	else
 				    	{
-							MSG_Enviar(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH ERASE DESCONOCIDO\r\n", Uart1);
+							MSG_Send(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH ERASE DESCONOCIDO\r\n", Uart1);
 						}
 					}
 				    //FLASH_ERASE_ONE_SECTOR_FOR_SECTOR
@@ -192,12 +192,12 @@ void ThreadFunc_Uart_Rx (void *argument)
 						}
 				    	else
 				    	{
-							MSG_Enviar(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH ERASE DESCONOCIDO\r\n", Uart1);
+							MSG_Send(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH ERASE DESCONOCIDO\r\n", Uart1);
 						}
 					}
 				    else
 				    {
-						MSG_Enviar(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH ERASE DESCONOCIDO\r\n", Uart1);
+						MSG_Send(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH ERASE DESCONOCIDO\r\n", Uart1);
 					}
 				}
 				else if (strncmp(sub_cmd, "RANGE_", 6) == 0)
@@ -214,7 +214,7 @@ void ThreadFunc_Uart_Rx (void *argument)
 						}
 						else
 						{
-							MSG_Enviar(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH ERASE DESCONOCIDO\r\n", Uart1);
+							MSG_Send(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH ERASE DESCONOCIDO\r\n", Uart1);
 						}
 					}
 					//FLASH_ERASE_ONE_SECTR_FOR_SECTOR
@@ -227,17 +227,17 @@ void ThreadFunc_Uart_Rx (void *argument)
 						}
 						else
 						{
-							MSG_Enviar(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH ERASE DESCONOCIDO\r\n", Uart1);
+							MSG_Send(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH ERASE DESCONOCIDO\r\n", Uart1);
 						}
 					}
 					else
 					{
-						MSG_Enviar(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH ERASE DESCONOCIDO\r\n", Uart1);
+						MSG_Send(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH ERASE DESCONOCIDO\r\n", Uart1);
 					}
 				}
 				else
 				{
-					MSG_Enviar(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH DESCONOCIDO\r\n", Uart1);
+					MSG_Send(MSG_GENERAL,"\r\n[ERROR] SUBCMD FLASH DESCONOCIDO\r\n", Uart1);
 				}
 
 
@@ -266,16 +266,16 @@ void ThreadFunc_Uart_Rx (void *argument)
 					}
 					else
 					{
-						 MSG_Enviar(MSG_GENERAL,"COMANDO DESCONOCIDO EN TEST_FLASH", Uart1);
+						 MSG_Send(MSG_GENERAL,"COMANDO DESCONOCIDO EN TEST_FLASH", Uart1);
 					}
 				}
 				else
 				{
-					 MSG_Enviar(MSG_GENERAL,"COMANDO DESCONOCIDO EN TEST_FLASH NUMBER ", Uart1);
+					 MSG_Send(MSG_GENERAL,"COMANDO DESCONOCIDO EN TEST_FLASH NUMBER ", Uart1);
 				}
 			}
 			else{
-        	    MSG_Enviar(MSG_GENERAL,"COMANDO DESCONOCIDO EN RX", Uart1);
+        	    MSG_Send(MSG_GENERAL,"COMANDO DESCONOCIDO EN RX", Uart1);
         	}
 
 

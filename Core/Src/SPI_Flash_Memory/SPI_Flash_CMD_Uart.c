@@ -22,7 +22,7 @@ bool Flash_CMD_UART_Read_All_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART_Read o
     char optionFound = false;
 
     osDelay(TXFLASHLOG);
-	   MSG_Enviar(MSG_GENERAL,
+	   MSG_Send(MSG_GENERAL,
 		   "\r\n==========================================================\r\n"
 		   " [SPI FLASH] [Flash_CMD_UART_Read_All_Sectors] UARD CMD\r\n"
 		   "==========================================================\r\n",
@@ -35,14 +35,14 @@ bool Flash_CMD_UART_Read_All_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART_Read o
 
     if(!optionFound){
     	osDelay(TXFLASHLOG);
-		MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_All_Sectors] Opciopn erronea, opcion por defecto\r\n", Uart1);
+		MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_All_Sectors] Opciopn erronea, opcion por defecto\r\n", Uart1);
 		osDelay(TXFLASHLOG);
 
 		return false;
     }
 
     osDelay(TXFLASHLOG);
-    MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_All_Sectors] Iniciando volcado y visualización de datos...\r\n", Uart1);
+    MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_All_Sectors] Iniciando volcado y visualización de datos...\r\n", Uart1);
     osDelay(TXFLASHLOG);
 
 
@@ -80,7 +80,7 @@ bool Flash_CMD_UART_Read_All_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART_Read o
 
 			  osMutexRelease(flash->spi_mutex);
 			  if (estado_spi != HAL_OK) {
-				  MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
+				  MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
 				  return false;
 			  }
 
@@ -94,7 +94,7 @@ bool Flash_CMD_UART_Read_All_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART_Read o
 	        	         (unsigned long)sector, (unsigned long)sector,
 	        	         (unsigned long)page, (unsigned long)page);
 	        	osDelay(TXFLASHLOG);
-	        	MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+	        	MSG_Send(MSG_GENERAL,log_line, Uart1);
 	        	osDelay(TXFLASHLOG);
 
 
@@ -113,7 +113,7 @@ bool Flash_CMD_UART_Read_All_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART_Read o
 	        	    snprintf(log_line + pos, LONG_TYPE_TEXT - pos, "\r\n");
 
 	        	    osDelay(TXFLASHLOG);
-	        	    MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+	        	    MSG_Send(MSG_GENERAL,log_line, Uart1);
 	        	    osDelay(TXFLASHLOG);
 	        	}
 
@@ -154,7 +154,7 @@ bool Flash_CMD_UART_Read_All_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART_Read o
 	  			  osMutexRelease(flash->spi_mutex);
 
 	  			  if (estado_spi != HAL_OK) {
-	  				  MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
+	  				  MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
 	  				  return false;
 	  			  }
 
@@ -168,7 +168,7 @@ bool Flash_CMD_UART_Read_All_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART_Read o
 						   (unsigned long)sector, (unsigned long)sector,
 						   (unsigned long)page, (unsigned long)page);
 				  osDelay(TXFLASHLOG);
-				  MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+				  MSG_Send(MSG_GENERAL,log_line, Uart1);
 				  osDelay(TXFLASHLOG);
 
 
@@ -195,7 +195,7 @@ bool Flash_CMD_UART_Read_All_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART_Read o
 
 
 				      osDelay(TXFLASHLOG);
-				      MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+				      MSG_Send(MSG_GENERAL,log_line, Uart1);
 				      osDelay(TXFLASHLOG);
 				  }
 
@@ -237,7 +237,7 @@ bool Flash_CMD_UART_Read_All_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART_Read o
 			  osMutexRelease(flash->spi_mutex);
 
 			  if (estado_spi != HAL_OK) {
-				  MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
+				  MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
 				  return false;
 			  }
 
@@ -251,7 +251,7 @@ bool Flash_CMD_UART_Read_All_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART_Read o
 					   (unsigned long)sector, (unsigned long)sector,
 					   (unsigned long)page, (unsigned long)page);
 			  osDelay(TXFLASHLOG);
-			  MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+			  MSG_Send(MSG_GENERAL,log_line, Uart1);
 			  osDelay(TXFLASHLOG);
 
 
@@ -291,7 +291,7 @@ bool Flash_CMD_UART_Read_All_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART_Read o
 
 
 			      osDelay(TXFLASHLOG);
-			      MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+			      MSG_Send(MSG_GENERAL,log_line, Uart1);
 			      osDelay(TXFLASHLOG);
 			  }
 		  }
@@ -302,7 +302,7 @@ bool Flash_CMD_UART_Read_All_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART_Read o
 
 
     osDelay(TXFLASHLOG);
-	   MSG_Enviar(MSG_GENERAL,
+	   MSG_Send(MSG_GENERAL,
 		   "\r\n==========================================================\r\n"
 		   " [SPI FLASH] [Flash_CMD_UART_Read_All_Sectors] UARD CMD - FIN \r\n"
 		   "==========================================================\r\n",
@@ -330,7 +330,7 @@ bool Flash_CMD_UART_Read_Range_Sectors_Page(SPI_Flash_TypeDef *flash, E_CMD_UART
     char optionFound = false;
 
     osDelay(TXFLASHLOG);
-	   MSG_Enviar(MSG_GENERAL,
+	   MSG_Send(MSG_GENERAL,
 		   "\r\n==========================================================\r\n"
 		   " [SPI FLASH] [Flash_CMD_UART_Read_Range_Sectors_Page] UARD CMD\r\n"
 		   "==========================================================\r\n",
@@ -343,7 +343,7 @@ bool Flash_CMD_UART_Read_Range_Sectors_Page(SPI_Flash_TypeDef *flash, E_CMD_UART
 
     if(!optionFound){
     	osDelay(TXFLASHLOG);
-		MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_Range_Sectors_Page] Opciopn erronea, opcion por defecto\r\n", Uart1);
+		MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_Range_Sectors_Page] Opciopn erronea, opcion por defecto\r\n", Uart1);
 		osDelay(TXFLASHLOG);
 
 		return false;
@@ -355,7 +355,7 @@ bool Flash_CMD_UART_Read_Range_Sectors_Page(SPI_Flash_TypeDef *flash, E_CMD_UART
     if(sectorFinal == 0 || numPage == 0) return false;
 
     osDelay(TXFLASHLOG);
-    MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_Range_Sectors_Page] Iniciando volcado y visualización de datos...\r\n", Uart1);
+    MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_Range_Sectors_Page] Iniciando volcado y visualización de datos...\r\n", Uart1);
     osDelay(TXFLASHLOG);
 
 
@@ -393,7 +393,7 @@ bool Flash_CMD_UART_Read_Range_Sectors_Page(SPI_Flash_TypeDef *flash, E_CMD_UART
 
 			  osMutexRelease(flash->spi_mutex);
 			  if (estado_spi != HAL_OK) {
-				  MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
+				  MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
 				  return false;
 			  }
 
@@ -407,7 +407,7 @@ bool Flash_CMD_UART_Read_Range_Sectors_Page(SPI_Flash_TypeDef *flash, E_CMD_UART
 	        	         (unsigned long)sector, (unsigned long)sector,
 	        	         (unsigned long)page, (unsigned long)page);
 	        	osDelay(TXFLASHLOG);
-	        	MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+	        	MSG_Send(MSG_GENERAL,log_line, Uart1);
 	        	osDelay(TXFLASHLOG);
 
 
@@ -426,7 +426,7 @@ bool Flash_CMD_UART_Read_Range_Sectors_Page(SPI_Flash_TypeDef *flash, E_CMD_UART
 	        	    snprintf(log_line + pos, LONG_TYPE_TEXT - pos, "\r\n");
 
 	        	    osDelay(TXFLASHLOG);
-	        	    MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+	        	    MSG_Send(MSG_GENERAL,log_line, Uart1);
 	        	    osDelay(TXFLASHLOG);
 	        	}
 
@@ -467,7 +467,7 @@ bool Flash_CMD_UART_Read_Range_Sectors_Page(SPI_Flash_TypeDef *flash, E_CMD_UART
 	  			  osMutexRelease(flash->spi_mutex);
 
 	  			  if (estado_spi != HAL_OK) {
-	  				  MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
+	  				  MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
 	  				  return false;
 	  			  }
 
@@ -481,7 +481,7 @@ bool Flash_CMD_UART_Read_Range_Sectors_Page(SPI_Flash_TypeDef *flash, E_CMD_UART
 						   (unsigned long)sector, (unsigned long)sector,
 						   (unsigned long)page, (unsigned long)page);
 				  osDelay(TXFLASHLOG);
-				  MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+				  MSG_Send(MSG_GENERAL,log_line, Uart1);
 				  osDelay(TXFLASHLOG);
 
 
@@ -508,7 +508,7 @@ bool Flash_CMD_UART_Read_Range_Sectors_Page(SPI_Flash_TypeDef *flash, E_CMD_UART
 
 
 				      osDelay(TXFLASHLOG);
-				      MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+				      MSG_Send(MSG_GENERAL,log_line, Uart1);
 				      osDelay(TXFLASHLOG);
 				  }
 
@@ -550,7 +550,7 @@ bool Flash_CMD_UART_Read_Range_Sectors_Page(SPI_Flash_TypeDef *flash, E_CMD_UART
 			  osMutexRelease(flash->spi_mutex);
 
 			  if (estado_spi != HAL_OK) {
-				  MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
+				  MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
 				  return false;
 			  }
 
@@ -564,7 +564,7 @@ bool Flash_CMD_UART_Read_Range_Sectors_Page(SPI_Flash_TypeDef *flash, E_CMD_UART
 					   (unsigned long)sector, (unsigned long)sector,
 					   (unsigned long)page, (unsigned long)page);
 			  osDelay(TXFLASHLOG);
-			  MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+			  MSG_Send(MSG_GENERAL,log_line, Uart1);
 			  osDelay(TXFLASHLOG);
 
 
@@ -604,7 +604,7 @@ bool Flash_CMD_UART_Read_Range_Sectors_Page(SPI_Flash_TypeDef *flash, E_CMD_UART
 
 
 			      osDelay(TXFLASHLOG);
-			      MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+			      MSG_Send(MSG_GENERAL,log_line, Uart1);
 			      osDelay(TXFLASHLOG);
 			  }
 		  }
@@ -615,7 +615,7 @@ bool Flash_CMD_UART_Read_Range_Sectors_Page(SPI_Flash_TypeDef *flash, E_CMD_UART
 
 
     osDelay(TXFLASHLOG);
-	   MSG_Enviar(MSG_GENERAL,
+	   MSG_Send(MSG_GENERAL,
 		   "\r\n==========================================================\r\n"
 		   " [SPI FLASH] [Flash_CMD_UART_Read_All_Sectors] UARD CMD - FIN \r\n"
 		   "==========================================================\r\n",
@@ -644,7 +644,7 @@ bool Flash_CMD_UART_Read_EnumSector(SPI_Flash_TypeDef *flash, E_CMD_UART_Read op
     bool optionFoundID = false;
 
     osDelay(TXFLASHLOG);
-	   MSG_Enviar(MSG_GENERAL,
+	   MSG_Send(MSG_GENERAL,
 		   "\r\n==========================================================\r\n"
 		   " [SPI FLASH] [Flash_CMD_UART_Read_EnumSector] UARD CMD\r\n"
 		   "==========================================================\r\n",
@@ -658,7 +658,7 @@ bool Flash_CMD_UART_Read_EnumSector(SPI_Flash_TypeDef *flash, E_CMD_UART_Read op
 
     if(!optionFound){
     	osDelay(TXFLASHLOG);
-		MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_EnumSector] Opciopn erronea, opcion por defecto\r\n", Uart1);
+		MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_EnumSector] Opciopn erronea, opcion por defecto\r\n", Uart1);
 		osDelay(TXFLASHLOG);
 
 		return false;
@@ -667,14 +667,14 @@ bool Flash_CMD_UART_Read_EnumSector(SPI_Flash_TypeDef *flash, E_CMD_UART_Read op
 
     if(!optionFoundID){
     	osDelay(TXFLASHLOG);
-		MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_EnumSector] Sector errone o no existente\r\n", Uart1);
+		MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_EnumSector] Sector errone o no existente\r\n", Uart1);
 		osDelay(TXFLASHLOG);
 
 		return false;
     }
 
     osDelay(TXFLASHLOG);
-    MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_EnumSector] Iniciando volcado y visualización de datos...\r\n", Uart1);
+    MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_EnumSector] Iniciando volcado y visualización de datos...\r\n", Uart1);
     osDelay(TXFLASHLOG);
 
 
@@ -713,7 +713,7 @@ bool Flash_CMD_UART_Read_EnumSector(SPI_Flash_TypeDef *flash, E_CMD_UART_Read op
 
 			  osMutexRelease(flash->spi_mutex);
 			  if (estado_spi != HAL_OK) {
-				  MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
+				  MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
 				  return false;
 			  }
 
@@ -727,7 +727,7 @@ bool Flash_CMD_UART_Read_EnumSector(SPI_Flash_TypeDef *flash, E_CMD_UART_Read op
 	        	         (unsigned long)sector, (unsigned long)sector,
 	        	         (unsigned long)page, (unsigned long)page);
 	        	osDelay(TXFLASHLOG);
-	        	MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+	        	MSG_Send(MSG_GENERAL,log_line, Uart1);
 	        	osDelay(TXFLASHLOG);
 
 
@@ -746,7 +746,7 @@ bool Flash_CMD_UART_Read_EnumSector(SPI_Flash_TypeDef *flash, E_CMD_UART_Read op
 	        	    snprintf(log_line + pos, LONG_TYPE_TEXT - pos, "\r\n");
 
 	        	    osDelay(TXFLASHLOG);
-	        	    MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+	        	    MSG_Send(MSG_GENERAL,log_line, Uart1);
 	        	    osDelay(TXFLASHLOG);
 	        	}
 
@@ -787,7 +787,7 @@ bool Flash_CMD_UART_Read_EnumSector(SPI_Flash_TypeDef *flash, E_CMD_UART_Read op
 	  			  osMutexRelease(flash->spi_mutex);
 
 	  			  if (estado_spi != HAL_OK) {
-	  				  MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
+	  				  MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
 	  				  return false;
 	  			  }
 
@@ -801,7 +801,7 @@ bool Flash_CMD_UART_Read_EnumSector(SPI_Flash_TypeDef *flash, E_CMD_UART_Read op
 						   (unsigned long)sector, (unsigned long)sector,
 						   (unsigned long)page, (unsigned long)page);
 				  osDelay(TXFLASHLOG);
-				  MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+				  MSG_Send(MSG_GENERAL,log_line, Uart1);
 				  osDelay(TXFLASHLOG);
 
 
@@ -828,7 +828,7 @@ bool Flash_CMD_UART_Read_EnumSector(SPI_Flash_TypeDef *flash, E_CMD_UART_Read op
 
 
 				      osDelay(TXFLASHLOG);
-				      MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+				      MSG_Send(MSG_GENERAL,log_line, Uart1);
 				      osDelay(TXFLASHLOG);
 				  }
 
@@ -870,7 +870,7 @@ bool Flash_CMD_UART_Read_EnumSector(SPI_Flash_TypeDef *flash, E_CMD_UART_Read op
 			  osMutexRelease(flash->spi_mutex);
 
 			  if (estado_spi != HAL_OK) {
-				  MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
+				  MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
 				  return false;
 			  }
 
@@ -884,7 +884,7 @@ bool Flash_CMD_UART_Read_EnumSector(SPI_Flash_TypeDef *flash, E_CMD_UART_Read op
 					   (unsigned long)sector, (unsigned long)sector,
 					   (unsigned long)page, (unsigned long)page);
 			  osDelay(TXFLASHLOG);
-			  MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+			  MSG_Send(MSG_GENERAL,log_line, Uart1);
 			  osDelay(TXFLASHLOG);
 
 
@@ -924,7 +924,7 @@ bool Flash_CMD_UART_Read_EnumSector(SPI_Flash_TypeDef *flash, E_CMD_UART_Read op
 
 
 			      osDelay(TXFLASHLOG);
-			      MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+			      MSG_Send(MSG_GENERAL,log_line, Uart1);
 			      osDelay(TXFLASHLOG);
 			  }
 		  }
@@ -935,7 +935,7 @@ bool Flash_CMD_UART_Read_EnumSector(SPI_Flash_TypeDef *flash, E_CMD_UART_Read op
 
 
     osDelay(TXFLASHLOG);
-	   MSG_Enviar(MSG_GENERAL,
+	   MSG_Send(MSG_GENERAL,
 		   "\r\n==========================================================\r\n"
 		   " [SPI FLASH] [Flash_CMD_UART_Read_All_Sectors] UARD CMD - FIN \r\n"
 		   "==========================================================\r\n",
@@ -965,7 +965,7 @@ bool Flash_CMD_UART_Read_EnumSector_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART
     bool protectedLimit = false;
 
     osDelay(TXFLASHLOG);
-	   MSG_Enviar(MSG_GENERAL,
+	   MSG_Send(MSG_GENERAL,
 		   "\r\n==========================================================\r\n"
 		   " [SPI FLASH] [Flash_CMD_UART_Read_All_Sectors] UARD CMD\r\n"
 		   "==========================================================\r\n",
@@ -984,7 +984,7 @@ bool Flash_CMD_UART_Read_EnumSector_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART
 
     if(!optionFound){
     	osDelay(TXFLASHLOG);
-		MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_EnumSector_Sectors] Opciopn erronea, opcion por defecto\r\n", Uart1);
+		MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_EnumSector_Sectors] Opciopn erronea, opcion por defecto\r\n", Uart1);
 		osDelay(TXFLASHLOG);
 
 		return false;
@@ -993,7 +993,7 @@ bool Flash_CMD_UART_Read_EnumSector_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART
 
     if(!optionFoundID){
     	osDelay(TXFLASHLOG);
-		MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_EnumSector_Sectors] Sector final incorrecto o fuera de rango\r\n", Uart1);
+		MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_EnumSector_Sectors] Sector final incorrecto o fuera de rango\r\n", Uart1);
 		osDelay(TXFLASHLOG);
 
 		return false;
@@ -1002,14 +1002,14 @@ bool Flash_CMD_UART_Read_EnumSector_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART
 
     if(!protectedLimit){
     	osDelay(TXFLASHLOG);
-		MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_EnumSector_Sectors] Fuera de rango uera de rango\r\n", Uart1);
+		MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_EnumSector_Sectors] Fuera de rango uera de rango\r\n", Uart1);
 		osDelay(TXFLASHLOG);
 
 		return false;
     }
 
     osDelay(TXFLASHLOG);
-    MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_EnumSector_Sectors] Iniciando volcado y visualización de datos...\r\n", Uart1);
+    MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH] [Flash_CMD_UART_Read_EnumSector_Sectors] Iniciando volcado y visualización de datos...\r\n", Uart1);
     osDelay(TXFLASHLOG);
 
 
@@ -1045,7 +1045,7 @@ bool Flash_CMD_UART_Read_EnumSector_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART
 
 			  osMutexRelease(flash->spi_mutex);
 			  if (estado_spi != HAL_OK) {
-				  MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
+				  MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
 				  return false;
 			  }
 
@@ -1059,7 +1059,7 @@ bool Flash_CMD_UART_Read_EnumSector_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART
 	        	         (unsigned long)sector, (unsigned long)sector,
 	        	         (unsigned long)page, (unsigned long)page);
 	        	osDelay(TXFLASHLOG);
-	        	MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+	        	MSG_Send(MSG_GENERAL,log_line, Uart1);
 	        	osDelay(TXFLASHLOG);
 
 
@@ -1078,7 +1078,7 @@ bool Flash_CMD_UART_Read_EnumSector_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART
 	        	    snprintf(log_line + pos, LONG_TYPE_TEXT - pos, "\r\n");
 
 	        	    osDelay(TXFLASHLOG);
-	        	    MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+	        	    MSG_Send(MSG_GENERAL,log_line, Uart1);
 	        	    osDelay(TXFLASHLOG);
 	        	}
 
@@ -1119,7 +1119,7 @@ bool Flash_CMD_UART_Read_EnumSector_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART
 	  			  osMutexRelease(flash->spi_mutex);
 
 	  			  if (estado_spi != HAL_OK) {
-	  				  MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
+	  				  MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
 	  				  return false;
 	  			  }
 
@@ -1133,7 +1133,7 @@ bool Flash_CMD_UART_Read_EnumSector_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART
 						   (unsigned long)sector, (unsigned long)sector,
 						   (unsigned long)page, (unsigned long)page);
 				  osDelay(TXFLASHLOG);
-				  MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+				  MSG_Send(MSG_GENERAL,log_line, Uart1);
 				  osDelay(TXFLASHLOG);
 
 
@@ -1160,7 +1160,7 @@ bool Flash_CMD_UART_Read_EnumSector_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART
 
 
 				      osDelay(TXFLASHLOG);
-				      MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+				      MSG_Send(MSG_GENERAL,log_line, Uart1);
 				      osDelay(TXFLASHLOG);
 				  }
 
@@ -1202,7 +1202,7 @@ bool Flash_CMD_UART_Read_EnumSector_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART
 			  osMutexRelease(flash->spi_mutex);
 
 			  if (estado_spi != HAL_OK) {
-				  MSG_Enviar(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
+				  MSG_Send(MSG_GENERAL,"\r\n [SPI FLASH ERROR] Fallo en TransmitReceive.\r\n", Uart1);
 				  return false;
 			  }
 
@@ -1216,7 +1216,7 @@ bool Flash_CMD_UART_Read_EnumSector_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART
 					   (unsigned long)sector, (unsigned long)sector,
 					   (unsigned long)page, (unsigned long)page);
 			  osDelay(TXFLASHLOG);
-			  MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+			  MSG_Send(MSG_GENERAL,log_line, Uart1);
 			  osDelay(TXFLASHLOG);
 
 
@@ -1256,7 +1256,7 @@ bool Flash_CMD_UART_Read_EnumSector_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART
 
 
 			      osDelay(TXFLASHLOG);
-			      MSG_Enviar(MSG_GENERAL,log_line, Uart1);
+			      MSG_Send(MSG_GENERAL,log_line, Uart1);
 			      osDelay(TXFLASHLOG);
 			  }
 		  }
@@ -1267,7 +1267,7 @@ bool Flash_CMD_UART_Read_EnumSector_Sectors(SPI_Flash_TypeDef *flash, E_CMD_UART
 
 
     osDelay(TXFLASHLOG);
-	   MSG_Enviar(MSG_GENERAL,
+	   MSG_Send(MSG_GENERAL,
 		   "\r\n==========================================================\r\n"
 		   " [SPI FLASH] [Flash_CMD_UART_Read_All_Sectors] UARD CMD - FIN \r\n"
 		   "==========================================================\r\n",
