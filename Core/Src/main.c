@@ -227,8 +227,7 @@ void SystemClock_Config(void)
 /* CALLBACK */
 void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart) {
     if (huart->Instance == USART3) {
-    	// Solo envía la señal para despertar a la tarea
-         osThreadFlagsSet(ThreadFunc_Uart_TX, 0x0001U);
+         osThreadFlagsSet(ThreadId_Uart_Tx, 0x0001U);
     }
 }
 
@@ -237,7 +236,7 @@ void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart) {
 void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size) {
     if (huart->Instance == USART3) {
 
-        if (Size > 0 && Size <= LONG_TYPE_TEXT_RX) {
+        if (Size > 0 && Size < LONG_TYPE_TEXT_RX) {
             SCB_InvalidateDCache_by_Addr((uint32_t*)rxDmaBuffer, LONG_TYPE_TEXT_RX);
 
             memcpy(processingBuffer, rxDmaBuffer, Size);
